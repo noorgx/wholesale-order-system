@@ -1,0 +1,85 @@
+# Local stack: cp .env.example .env, set APP_KEY, then
+#   docker compose up -d && docker compose run --rm app php artisan migrate --seed --force
+name: wholesale
+
+x-app: &app
+    build: .
+    image: wholesale-orders:local
+    env_file: .env
+    depends_on:
+        mysql: { condition: service_healthy }
+        redis: { condition: service_healthy }
+    # Invoice PDFs on a shared volume locally (INVOICES_DRIVER=local); S3 in production.
+    volumes: [invoices:/app/storage/app/private]
+    restart: unless-stopped
+
+services:
+    app:
+        <<: *app
+        ports: ['8000:8000']
+
+    horizon:
+        <<: *app
+        command: ['php', 'artisan', 'horizon']
+        healthcheck:
+            { test: ['CMD', 'php', 'artisan', 'horizon:status'], interval: 30s }
+
+    scheduler:
+        <<: *app
+        command: ['php', 'artisan', 'schedule:work']
+        healthcheck: { disable: true }
+
+    mysql:
+        image: mysql:8.4
+        environment:
+            MYSQL_DATABASE: wholesale
+            MYSQL_USER: wholesale
+            MYSQL_PASSWORD: wholesale
+            MYSQL_ROOT_PASSWORD: root
+        command: ['--innodb-buffer-pool-size=512M', '--max-connections=300']
+        ports: ['3306:3306']
+        volumes:
+            - mysql:/var/lib/mysql
+            - ./docker/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+        healthcheck:
+            test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-proot']
+            interval: 5s
+            retries: 30
+
+    redis:
+        image: valkey/valkey:8-alpine
+        command:
+            [
+                'valkey-server',
+                '--appendonly',
+                'yes',
+                '--maxmemory-policy',
+                'noeviction',
+            ]
+        ports: ['6379:6379']
+        healthcheck: { test: ['CMD', 'valkey-cli', 'ping'], interval: 5s }
+
+    mailpit:
+        image: axllent/mailpit:latest
+        ports: ['8025:8025']
+
+    prometheus:
+        image: prom/prometheus:latest
+        profiles: [obs]
+        volumes: [./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+        ports: ['9090:9090']
+
+    grafana:
+        image: grafana/grafana:latest
+        profiles: [obs]
+        environment:
+            {
+                GF_AUTH_ANONYMOUS_ENABLED: 'true',
+                GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer,
+            }
+        volumes: [./deploy/grafana:/etc/grafana/provisioning:ro]
+        ports: ['3000:3000']
+
+volumes:
+    mysql:
+    invoices:
