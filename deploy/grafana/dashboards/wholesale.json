@@ -1,0 +1,166 @@
+{
+    "title": "Wholesale orders",
+    "uid": "wholesale",
+    "schemaVersion": 39,
+    "time": {
+        "from": "now-6h",
+        "to": "now"
+    },
+    "refresh": "30s",
+    "panels": [
+        {
+            "id": 1,
+            "type": "timeseries",
+            "title": "Orders by status",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "w": 12,
+                "h": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_orders_by_status",
+                    "legendFormat": "{{status}}"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "type": "stat",
+            "title": "Outbox not relayed (target 0)",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 12,
+                "y": 0,
+                "w": 6,
+                "h": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_outbox_undispatched",
+                    "legendFormat": ""
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "type": "stat",
+            "title": "Dead webhook deliveries",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 18,
+                "y": 0,
+                "w": 6,
+                "h": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_webhook_deliveries_dead",
+                    "legendFormat": ""
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "type": "timeseries",
+            "title": "Queue size",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 0,
+                "y": 8,
+                "w": 12,
+                "h": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_horizon_queue_size or wholesale_queue_size",
+                    "legendFormat": "{{queue}}"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "type": "timeseries",
+            "title": "Jobs per minute",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 12,
+                "y": 8,
+                "w": 6,
+                "h": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_horizon_jobs_per_minute",
+                    "legendFormat": ""
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "type": "stat",
+            "title": "Failed jobs (recent)",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 18,
+                "y": 8,
+                "w": 6,
+                "h": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_horizon_failed_recent_jobs",
+                    "legendFormat": ""
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "type": "stat",
+            "title": "Stock rows below reorder point",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prom"
+            },
+            "gridPos": {
+                "x": 0,
+                "y": 16,
+                "w": 8,
+                "h": 6
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "wholesale_stock_levels_below_reorder",
+                    "legendFormat": ""
+                }
+            ]
+        }
+    ]
+}
