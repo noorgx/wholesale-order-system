@@ -18,22 +18,34 @@ Laravel 13, PHP 8.5, Octane on FrankenPHP, MySQL 8.4, Valkey 8 (Horizon queues, 
 
 ## How it works
 
-| Concern | How |
-|---|---|
-| No oversell | `UPDATE stock_levels SET reserved = reserved + q WHERE on_hand - reserved >= q`, rows in id order (no deadlocks), MySQL CHECK as last guard, ledger of every move (ADR 2) |
-| Double submits | `Idempotency-Key` on order POST: same key and body replays the first response, other body 422, in flight 409 (ADR 4) |
-| Lost updates | `version` column; a stale screen gets 409, never overwrites (ADR 4) |
-| Side effects | transactional outbox, relayed after commit, swept every 10 s; handlers idempotent (ADR 3) |
-| Slow receivers | webhooks in their own Horizon pool; 10 tries, jittered backoff to 3 h; per-host breaker; `failed_jobs` as DLQ |
-| Reports | `Cache::flexible` (fresh 60 s, stale 600 s, one refresh at a time); keys versioned, bumped on every order change |
-| Errors | RFC 9457 problem details everywhere in the API, with `request_id` |
-| Roles | admin, sales, warehouse, accounts (policies + permissions); buyers see only their company |
-| Audit | order status history, stock ledger, audit log for credit and price changes |
-| Domain | `app/Domain` is plain PHP; a Pest arch test fails the build if it imports Laravel |
+| Concern        | How                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No oversell    | `UPDATE stock_levels SET reserved = reserved + q WHERE on_hand - reserved >= q`, rows in id order (no deadlocks), MySQL CHECK as last guard, ledger of every move (ADR 2) |
+| Double submits | `Idempotency-Key` on order POST: same key and body replays the first response, other body 422, in flight 409 (ADR 4)                                                      |
+| Lost updates   | `version` column; a stale screen gets 409, never overwrites (ADR 4)                                                                                                       |
+| Side effects   | transactional outbox, relayed after commit, swept every 10 s; handlers idempotent (ADR 3)                                                                                 |
+| Slow receivers | webhooks in their own Horizon pool; 10 tries, jittered backoff to 3 h; per-host breaker; `failed_jobs` as DLQ                                                             |
+| Reports        | `Cache::flexible` (fresh 60 s, stale 600 s, one refresh at a time); keys versioned, bumped on every order change                                                          |
+| Errors         | RFC 9457 problem details everywhere in the API, with `request_id`                                                                                                         |
+| Roles          | admin, sales, warehouse, accounts (policies + permissions); buyers see only their company                                                                                 |
+| Audit          | order status history, stock ledger, audit log for credit and price changes                                                                                                |
+| Domain         | `app/Domain` is plain PHP; a Pest arch test fails the build if it imports Laravel                                                                                         |
 
 ## Numbers
 
-LOAD_NUMBERS
+Local Docker stack on one laptop (1 Octane container, MySQL 8.4, Valkey), k6, 60 s. Showcase numbers, not production.
+
+| Scenario                                   | Rate      | p50     | p95     | Errors       |
+| ------------------------------------------ | --------- | ------- | ------- | ------------ |
+| Catalog with tier prices (`GET /products`) | 200 req/s | 8.3 ms  | 25.6 ms | 0 of 12,001  |
+| Order rush on one SKU (`POST /orders`)     | 50 req/s  | 41.6 ms | 80.0 ms | 0 unexpected |
+
+Oversell check after the rush: 2,000 units available, 3,001 orders asked for about 6,000.
+
+- 1,000 orders placed, exactly 2,000 units; 2,001 refused with 409 and per-SKU shortages
+- every stock row at 0 available, none below; `loadtest/check-oversell.sql`: 0 over-reserved, ledger matches stock
+
+Tests: 143 Pest tests on MySQL 8.4 (domain, API, contract against the OpenAPI file, portal, admin actions, webhooks, reports), 93.6% line coverage; Larastan level 7 clean; Trivy: 0 fixable high or critical in the image.
 
 ## Run it
 
