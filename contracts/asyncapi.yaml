@@ -1,0 +1,150 @@
+asyncapi: 3.0.0
+info:
+    title: Wholesale Orders webhooks
+    version: 1.0.0
+    description: |
+        Events sent to a customer's webhook endpoint. Signed per Standard Webhooks
+        (headers webhook-id, webhook-timestamp, webhook-signature: v1,<base64 HMAC-SHA256>).
+        Delivery is at least once: dedupe on webhook-id. Retries with jittered backoff
+        for about a day; 2xx acknowledges, 4xx (except 408 and 429) stops retries.
+defaultContentType: application/json
+
+channels:
+    customerEndpoint:
+        address: '{webhook_url}'
+        parameters:
+            webhook_url:
+                description: HTTPS endpoint set on the customer account.
+        messages:
+            orderEvent: { $ref: '#/components/messages/orderEvent' }
+            invoiceEvent: { $ref: '#/components/messages/invoiceEvent' }
+
+operations:
+    sendOrderEvent:
+        action: send
+        channel: { $ref: '#/channels/customerEndpoint' }
+        messages: [{ $ref: '#/channels/customerEndpoint/messages/orderEvent' }]
+    sendInvoiceEvent:
+        action: send
+        channel: { $ref: '#/channels/customerEndpoint' }
+        messages:
+            [{ $ref: '#/channels/customerEndpoint/messages/invoiceEvent' }]
+
+components:
+    messages:
+        orderEvent:
+            name: order event
+            title: order.placed, order.confirmed, order.picking, order.shipped, order.cancelled, order.completed
+            headers: { $ref: '#/components/schemas/WebhookHeaders' }
+            payload:
+                type: object
+                required: [type, timestamp, data]
+                properties:
+                    type:
+                        type: string
+                        enum:
+                            [
+                                order.placed,
+                                order.confirmed,
+                                order.picking,
+                                order.shipped,
+                                order.cancelled,
+                                order.completed,
+                            ]
+                    timestamp: { type: string, format: date-time }
+                    data: { $ref: '#/components/schemas/OrderV1' }
+        invoiceEvent:
+            name: invoice event
+            title: invoice.issued, invoice.paid
+            headers: { $ref: '#/components/schemas/WebhookHeaders' }
+            payload:
+                type: object
+                required: [type, timestamp, data]
+                properties:
+                    type: { type: string, enum: [invoice.issued, invoice.paid] }
+                    timestamp: { type: string, format: date-time }
+                    data: { $ref: '#/components/schemas/InvoiceV1' }
+
+    schemas:
+        WebhookHeaders:
+            type: object
+            required: [webhook-id, webhook-timestamp, webhook-signature]
+            properties:
+                webhook-id:
+                    {
+                        type: string,
+                        description: ULID of the outbox message. Same on every retry.,
+                    }
+                webhook-timestamp:
+                    {
+                        type: string,
+                        description: Unix seconds. Reject if more than 5 minutes off.,
+                    }
+                webhook-signature: { type: string, pattern: '^v1,' }
+        OrderV1:
+            type: object
+            required:
+                [
+                    schema,
+                    id,
+                    number,
+                    customer_id,
+                    status,
+                    currency,
+                    total_cents,
+                    lines,
+                ]
+            properties:
+                schema: { const: order.v1 }
+                id: { type: string, description: Public order id (ULID) }
+                number: { type: string, example: SO-0000042 }
+                customer_id: { type: integer }
+                status:
+                    {
+                        type: string,
+                        enum:
+                            [
+                                pending_approval,
+                                confirmed,
+                                picking,
+                                shipped,
+                                completed,
+                                cancelled,
+                            ],
+                    }
+                po_number: { type: [string, 'null'] }
+                currency: { type: string, example: EUR }
+                total_cents: { type: integer }
+                lines:
+                    type: array
+                    items:
+                        type: object
+                        required: [sku, qty, unit_cents]
+                        properties:
+                            sku: { type: string }
+                            qty: { type: integer, minimum: 1 }
+                            unit_cents: { type: integer }
+        InvoiceV1:
+            type: object
+            required:
+                [
+                    schema,
+                    number,
+                    order_id,
+                    customer_id,
+                    status,
+                    currency,
+                    total_cents,
+                    issued_on,
+                    due_on,
+                ]
+            properties:
+                schema: { const: invoice.v1 }
+                number: { type: string, example: INV-2026-000123 }
+                order_id: { type: string }
+                customer_id: { type: integer }
+                status: { type: string, enum: [issued, paid, void] }
+                currency: { type: string }
+                total_cents: { type: integer }
+                issued_on: { type: string, format: date }
+                due_on: { type: string, format: date }
