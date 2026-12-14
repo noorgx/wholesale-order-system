@@ -1,0 +1,6 @@
+region          = "eu-central-1"
+environment     = "prod"
+image           = "123456789012.dkr.ecr.eu-central-1.amazonaws.com/wholesale-orders:1.0.0"
+domain_name     = "orders.example.com"
+certificate_arn = "arn:aws:acm:eu-central-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+alarm_email     = "ops@example.com"
