@@ -1,0 +1,9 @@
+# Accepted findings, each with the reason. Reviewed 2026-12-14.
+
+# AWS-0053 public load balancer: the customer portal and API are internet-facing by design.
+# HTTPS only (TLS 1.3 policy), HTTP redirects, invalid headers dropped.
+AWS-0053
+
+# AWS-0104 egress to 0.0.0.0/0: limited to TCP 443. Webhooks go to customer-chosen
+# HTTPS endpoints, so the destination cannot be an allow-list. Data ports go to the data SG only.
+AWS-0104
