@@ -1,0 +1,250 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 800 max VUs, 1m30s max duration (incl. graceful stop):
+              * browse: 200.00 iterations/s for 1m0s (maxVUs: 100-400, exec: browse, gracefulStop: 30s)
+              * rush: 50.00 iterations/s for 1m0s (maxVUs: 100-400, exec: rush, gracefulStop: 30s)
+
+
+browse   [   2% ] 002/100 VUs  0m01.0s/1m0s  200.00 iters/s
+rush     [   2% ] 003/100 VUs  0m01.0s/1m0s  50.00 iters/s
+
+browse   [   3% ] 002/100 VUs  0m02.0s/1m0s  200.00 iters/s
+rush     [   3% ] 002/100 VUs  0m02.0s/1m0s  50.00 iters/s
+
+browse   [   5% ] 002/100 VUs  0m03.0s/1m0s  200.00 iters/s
+rush     [   5% ] 003/100 VUs  0m03.0s/1m0s  50.00 iters/s
+
+browse   [   7% ] 002/100 VUs  0m04.0s/1m0s  200.00 iters/s
+rush     [   7% ] 003/100 VUs  0m04.0s/1m0s  50.00 iters/s
+
+browse   [   8% ] 002/100 VUs  0m05.0s/1m0s  200.00 iters/s
+rush     [   8% ] 003/100 VUs  0m05.0s/1m0s  50.00 iters/s
+
+browse   [  10% ] 002/100 VUs  0m06.0s/1m0s  200.00 iters/s
+rush     [  10% ] 003/100 VUs  0m06.0s/1m0s  50.00 iters/s
+
+browse   [  12% ] 002/100 VUs  0m07.0s/1m0s  200.00 iters/s
+rush     [  12% ] 003/100 VUs  0m07.0s/1m0s  50.00 iters/s
+
+browse   [  13% ] 002/100 VUs  0m08.0s/1m0s  200.00 iters/s
+rush     [  13% ] 003/100 VUs  0m08.0s/1m0s  50.00 iters/s
+
+browse   [  15% ] 002/100 VUs  0m09.0s/1m0s  200.00 iters/s
+rush     [  15% ] 002/100 VUs  0m09.0s/1m0s  50.00 iters/s
+
+browse   [  17% ] 002/100 VUs  0m10.0s/1m0s  200.00 iters/s
+rush     [  17% ] 002/100 VUs  0m10.0s/1m0s  50.00 iters/s
+
+browse   [  18% ] 002/100 VUs  0m11.0s/1m0s  200.00 iters/s
+rush     [  18% ] 004/100 VUs  0m11.0s/1m0s  50.00 iters/s
+
+browse   [  20% ] 002/100 VUs  0m12.0s/1m0s  200.00 iters/s
+rush     [  20% ] 003/100 VUs  0m12.0s/1m0s  50.00 iters/s
+
+browse   [  22% ] 002/100 VUs  0m13.0s/1m0s  200.00 iters/s
+rush     [  22% ] 003/100 VUs  0m13.0s/1m0s  50.00 iters/s
+
+browse   [  23% ] 002/100 VUs  0m14.0s/1m0s  200.00 iters/s
+rush     [  23% ] 002/100 VUs  0m14.0s/1m0s  50.00 iters/s
+
+browse   [  25% ] 002/100 VUs  0m15.0s/1m0s  200.00 iters/s
+rush     [  25% ] 003/100 VUs  0m15.0s/1m0s  50.00 iters/s
+
+browse   [  27% ] 003/100 VUs  0m16.0s/1m0s  200.00 iters/s
+rush     [  27% ] 003/100 VUs  0m16.0s/1m0s  50.00 iters/s
+
+browse   [  28% ] 002/100 VUs  0m17.0s/1m0s  200.00 iters/s
+rush     [  28% ] 003/100 VUs  0m17.0s/1m0s  50.00 iters/s
+
+browse   [  30% ] 002/100 VUs  0m18.0s/1m0s  200.00 iters/s
+rush     [  30% ] 003/100 VUs  0m18.0s/1m0s  50.00 iters/s
+
+browse   [  32% ] 002/100 VUs  0m19.0s/1m0s  200.00 iters/s
+rush     [  32% ] 003/100 VUs  0m19.0s/1m0s  50.00 iters/s
+
+browse   [  33% ] 002/100 VUs  0m20.0s/1m0s  200.00 iters/s
+rush     [  33% ] 008/100 VUs  0m20.0s/1m0s  50.00 iters/s
+
+browse   [  35% ] 002/100 VUs  0m21.0s/1m0s  200.00 iters/s
+rush     [  35% ] 001/100 VUs  0m21.0s/1m0s  50.00 iters/s
+
+browse   [  37% ] 002/100 VUs  0m22.0s/1m0s  200.00 iters/s
+rush     [  37% ] 001/100 VUs  0m22.0s/1m0s  50.00 iters/s
+
+browse   [  38% ] 002/100 VUs  0m23.0s/1m0s  200.00 iters/s
+rush     [  38% ] 001/100 VUs  0m23.0s/1m0s  50.00 iters/s
+
+browse   [  40% ] 002/100 VUs  0m24.0s/1m0s  200.00 iters/s
+rush     [  40% ] 001/100 VUs  0m24.0s/1m0s  50.00 iters/s
+
+browse   [  42% ] 002/100 VUs  0m25.0s/1m0s  200.00 iters/s
+rush     [  42% ] 001/100 VUs  0m25.0s/1m0s  50.00 iters/s
+
+browse   [  43% ] 002/100 VUs  0m26.0s/1m0s  200.00 iters/s
+rush     [  43% ] 001/100 VUs  0m26.0s/1m0s  50.00 iters/s
+
+browse   [  45% ] 002/100 VUs  0m27.0s/1m0s  200.00 iters/s
+rush     [  45% ] 001/100 VUs  0m27.0s/1m0s  50.00 iters/s
+
+browse   [  47% ] 002/100 VUs  0m28.0s/1m0s  200.00 iters/s
+rush     [  47% ] 001/100 VUs  0m28.0s/1m0s  50.00 iters/s
+
+browse   [  48% ] 002/100 VUs  0m29.0s/1m0s  200.00 iters/s
+rush     [  48% ] 001/100 VUs  0m29.0s/1m0s  50.00 iters/s
+
+browse   [  50% ] 002/100 VUs  0m30.0s/1m0s  200.00 iters/s
+rush     [  50% ] 001/100 VUs  0m30.0s/1m0s  50.00 iters/s
+
+browse   [  52% ] 002/100 VUs  0m31.0s/1m0s  200.00 iters/s
+rush     [  52% ] 001/100 VUs  0m31.0s/1m0s  50.00 iters/s
+
+browse   [  53% ] 002/100 VUs  0m32.0s/1m0s  200.00 iters/s
+rush     [  53% ] 001/100 VUs  0m32.0s/1m0s  50.00 iters/s
+
+browse   [  55% ] 002/100 VUs  0m33.0s/1m0s  200.00 iters/s
+rush     [  55% ] 001/100 VUs  0m33.0s/1m0s  50.00 iters/s
+
+browse   [  57% ] 002/100 VUs  0m34.0s/1m0s  200.00 iters/s
+rush     [  57% ] 002/100 VUs  0m34.0s/1m0s  50.00 iters/s
+
+browse   [  58% ] 002/100 VUs  0m35.0s/1m0s  200.00 iters/s
+rush     [  58% ] 001/100 VUs  0m35.0s/1m0s  50.00 iters/s
+
+browse   [  60% ] 002/100 VUs  0m36.0s/1m0s  200.00 iters/s
+rush     [  60% ] 001/100 VUs  0m36.0s/1m0s  50.00 iters/s
+
+browse   [  62% ] 002/100 VUs  0m37.0s/1m0s  200.00 iters/s
+rush     [  62% ] 001/100 VUs  0m37.0s/1m0s  50.00 iters/s
+
+browse   [  63% ] 002/100 VUs  0m38.0s/1m0s  200.00 iters/s
+rush     [  63% ] 001/100 VUs  0m38.0s/1m0s  50.00 iters/s
+
+browse   [  65% ] 002/100 VUs  0m39.0s/1m0s  200.00 iters/s
+rush     [  65% ] 001/100 VUs  0m39.0s/1m0s  50.00 iters/s
+
+browse   [  67% ] 001/100 VUs  0m40.0s/1m0s  200.00 iters/s
+rush     [  67% ] 001/100 VUs  0m40.0s/1m0s  50.00 iters/s
+
+browse   [  68% ] 002/100 VUs  0m41.0s/1m0s  200.00 iters/s
+rush     [  68% ] 001/100 VUs  0m41.0s/1m0s  50.00 iters/s
+
+browse   [  70% ] 002/100 VUs  0m42.0s/1m0s  200.00 iters/s
+rush     [  70% ] 001/100 VUs  0m42.0s/1m0s  50.00 iters/s
+
+browse   [  72% ] 002/100 VUs  0m43.0s/1m0s  200.00 iters/s
+rush     [  72% ] 001/100 VUs  0m43.0s/1m0s  50.00 iters/s
+
+browse   [  73% ] 002/100 VUs  0m44.0s/1m0s  200.00 iters/s
+rush     [  73% ] 001/100 VUs  0m44.0s/1m0s  50.00 iters/s
+
+browse   [  75% ] 002/100 VUs  0m45.0s/1m0s  200.00 iters/s
+rush     [  75% ] 001/100 VUs  0m45.0s/1m0s  50.00 iters/s
+
+browse   [  77% ] 002/100 VUs  0m46.0s/1m0s  200.00 iters/s
+rush     [  77% ] 001/100 VUs  0m46.0s/1m0s  50.00 iters/s
+
+browse   [  78% ] 002/100 VUs  0m47.0s/1m0s  200.00 iters/s
+rush     [  78% ] 001/100 VUs  0m47.0s/1m0s  50.00 iters/s
+
+browse   [  80% ] 002/100 VUs  0m48.0s/1m0s  200.00 iters/s
+rush     [  80% ] 001/100 VUs  0m48.0s/1m0s  50.00 iters/s
+
+browse   [  82% ] 002/100 VUs  0m49.0s/1m0s  200.00 iters/s
+rush     [  82% ] 001/100 VUs  0m49.0s/1m0s  50.00 iters/s
+
+browse   [  83% ] 002/100 VUs  0m50.0s/1m0s  200.00 iters/s
+rush     [  83% ] 001/100 VUs  0m50.0s/1m0s  50.00 iters/s
+
+browse   [  85% ] 002/100 VUs  0m51.0s/1m0s  200.00 iters/s
+rush     [  85% ] 001/100 VUs  0m51.0s/1m0s  50.00 iters/s
+
+browse   [  87% ] 002/100 VUs  0m52.0s/1m0s  200.00 iters/s
+rush     [  87% ] 001/100 VUs  0m52.0s/1m0s  50.00 iters/s
+
+browse   [  88% ] 002/100 VUs  0m53.0s/1m0s  200.00 iters/s
+rush     [  88% ] 001/100 VUs  0m53.0s/1m0s  50.00 iters/s
+
+browse   [  90% ] 002/100 VUs  0m54.0s/1m0s  200.00 iters/s
+rush     [  90% ] 001/100 VUs  0m54.0s/1m0s  50.00 iters/s
+
+browse   [  92% ] 002/100 VUs  0m55.0s/1m0s  200.00 iters/s
+rush     [  92% ] 001/100 VUs  0m55.0s/1m0s  50.00 iters/s
+
+browse   [  93% ] 002/100 VUs  0m56.0s/1m0s  200.00 iters/s
+rush     [  93% ] 001/100 VUs  0m56.0s/1m0s  50.00 iters/s
+
+browse   [  95% ] 002/100 VUs  0m57.0s/1m0s  200.00 iters/s
+rush     [  95% ] 001/100 VUs  0m57.0s/1m0s  50.00 iters/s
+
+browse   [  97% ] 002/100 VUs  0m58.0s/1m0s  200.00 iters/s
+rush     [  97% ] 001/100 VUs  0m58.0s/1m0s  50.00 iters/s
+
+browse   [  98% ] 002/100 VUs  0m59.0s/1m0s  200.00 iters/s
+rush     [  98% ] 002/100 VUs  0m59.0s/1m0s  50.00 iters/s
+
+browse   [ 100% ] 002/100 VUs  1m00.0s/1m0s  200.00 iters/s
+rush     [ 100% ] 002/100 VUs  1m00.0s/1m0s  50.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:browse}
+    ✓ 'p(95)<150' p(95)=25.63ms
+
+    http_req_duration{scenario:rush}
+    ✓ 'p(95)<400' p(95)=80.02ms
+
+    http_req_failed{scenario:browse}
+    ✓ 'rate<0.01' rate=0.00%
+
+    unexpected_status
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12001   199.91658/s
+    checks_succeeded...: 100.00% 12001 out of 12001
+    checks_failed......: 0.00%   0 out of 12001
+
+    ✓ catalog 200
+
+    CUSTOM
+    orders_placed..................: 1000   16.658327/s
+    orders_rejected_short..........: 2001   33.333312/s
+    unexpected_status..............: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=18.72ms min=6.82ms med=9.21ms  max=170.11ms p(90)=41.74ms p(95)=56.59ms
+      { expected_response:true }...: avg=16.5ms  min=6.82ms med=8.42ms  max=170.11ms p(90)=27.42ms p(95)=57.11ms
+      { scenario:browse }..........: avg=12.42ms min=6.82ms med=8.28ms  max=66.45ms  p(90)=23.08ms p(95)=25.63ms
+      { scenario:rush }............: avg=43.89ms min=9.91ms med=41.61ms max=170.11ms p(90)=72.36ms p(95)=80.02ms
+    http_req_failed................: 13.33% 2001 out of 15002
+      { scenario:browse }..........: 0.00%  0 out of 12001
+    http_reqs......................: 15002  249.908219/s
+
+    EXECUTION
+    iteration_duration.............: avg=18.91ms min=6.96ms med=9.38ms  max=170.54ms p(90)=41.95ms p(95)=56.81ms
+    iterations.....................: 15002  249.908219/s
+    vus............................: 4      min=2             max=10 
+    vus_max........................: 200    min=200           max=200
+
+    NETWORK
+    data_received..................: 107 MB 1.8 MB/s
+    data_sent......................: 3.4 MB 56 kB/s
+
+
+
+
+browse ✓ [ 100% ] 000/100 VUs  1m0s  200.00 iters/s
+rush   ✓ [ 100% ] 000/100 VUs  1m0s  50.00 iters/s
