@@ -13,17 +13,18 @@ B2B ordering for a distributor: customer portal, staff back office, REST API. Sh
 ![Containers](docs/diagrams/02-containers.png)
 
 ## Screenshots
+
 Local Docker stack with demo data (5,500 orders, 2,000 products, 3,361 invoices).
 
-| | |
-|---|---|
-| ![Catalog](docs/screenshots/01-catalog.png) **Portal catalog:** the buyer's tier price vs list, volume breaks, live stock | ![Cart](docs/screenshots/02-cart.png) **Cart:** volume price applied at 300 units, credit-limit note, PO number |
-| ![Order](docs/screenshots/04-order-detail.png) **Order detail:** lines, invoice with PDF, status timeline (over credit limit, approved, picked, shipped) | ![Invoices](docs/screenshots/05-invoices.png) **Invoices:** gapless numbers per year, due dates, PDF |
-| ![Orders](docs/screenshots/03-orders.png) **Orders** for one company, newest first | ![Tokens](docs/screenshots/06-tokens.png) **API tokens** with abilities, shown once |
+|                                                                                                                                                                |                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| ![Catalog](docs/screenshots/01-catalog.png) **Portal catalog:** the buyer's tier price vs list, volume breaks, live stock                                      | ![Cart](docs/screenshots/02-cart.png) **Cart:** volume price applied at 300 units, credit-limit note, PO number               |
+| ![Order](docs/screenshots/04-order-detail.png) **Order detail:** lines, invoice with PDF, status timeline (over credit limit, approved, picked, shipped)       | ![Invoices](docs/screenshots/05-invoices.png) **Invoices:** gapless numbers per year, due dates, PDF                          |
+| ![Orders](docs/screenshots/03-orders.png) **Orders** for one company, newest first                                                                             | ![Tokens](docs/screenshots/06-tokens.png) **API tokens** with abilities, shown once                                           |
 | ![Admin dashboard](docs/screenshots/07-admin-dashboard.png) **Admin KPIs:** net sales 30 days, orders, waiting for approval, overdue receivables, 90-day chart | ![Approve](docs/screenshots/09-admin-order-approve.png) **Sales approval:** an order over the credit limit, Approve or Cancel |
-| ![Admin orders](docs/screenshots/08-admin-orders.png) **Back-office orders** with filters and badges | ![Stock](docs/screenshots/11-admin-stock.png) **Stock per warehouse:** on hand, reserved, available, receive and adjust |
-| ![Customers](docs/screenshots/10-admin-customers.png) **Customers:** tier and credit limit | ![Email](docs/screenshots/15-mailpit.png) **Order email** (Mailpit) |
-| ![API docs](docs/screenshots/13-api-docs.png) **API docs** from the OpenAPI contract | |
+| ![Admin orders](docs/screenshots/08-admin-orders.png) **Back-office orders** with filters and badges                                                           | ![Stock](docs/screenshots/11-admin-stock.png) **Stock per warehouse:** on hand, reserved, available, receive and adjust       |
+| ![Customers](docs/screenshots/10-admin-customers.png) **Customers:** tier and credit limit                                                                     | ![Email](docs/screenshots/15-mailpit.png) **Order email** (Mailpit)                                                           |
+| ![API docs](docs/screenshots/13-api-docs.png) **API docs** from the OpenAPI contract                                                                           |                                                                                                                               |
 
 ## Stack
 
