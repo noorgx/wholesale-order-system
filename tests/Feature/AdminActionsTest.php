@@ -97,9 +97,10 @@ it('receives and adjusts stock from the stock list', function () {
 
 it('creates a product from euros and gives it a stock row per warehouse', function () {
     $this->actingAs($this->w->staff['sales']);
+    $category = Product::query()->value('category'); // the select offers existing categories; the factory picks them at random
 
     Livewire::test(CreateProduct::class)
-        ->fillForm(['sku' => 'NEW-1', 'name' => 'New thing', 'category' => 'Safety', 'unit' => 'each', 'list_price_cents' => '12.34', 'tax_rate_bps' => 700, 'active' => true])
+        ->fillForm(['sku' => 'NEW-1', 'name' => 'New thing', 'category' => $category, 'unit' => 'each', 'list_price_cents' => '12.34', 'tax_rate_bps' => 700, 'active' => true])
         ->call('create')
         ->assertHasNoFormErrors();
 
