@@ -112,12 +112,12 @@ class OrderResource extends Resource
                     TableColumn::make('Rule'),
                     TableColumn::make('Net'),
                 ])->schema([
-                    TextEntry::make('sku'),
+                    TextEntry::make('sku')->label('SKU'),
                     TextEntry::make('name'),
                     TextEntry::make('qty'),
-                    TextEntry::make('unit_cents')->money($currency, divideBy: 100),
-                    TextEntry::make('price_rule')->badge()->color('gray'),
-                    TextEntry::make('net_cents')->money($currency, divideBy: 100),
+                    TextEntry::make('unit_cents')->label('Unit price')->money($currency, divideBy: 100),
+                    TextEntry::make('price_rule')->label('Price rule')->badge()->color('gray'),
+                    TextEntry::make('net_cents')->label('Net')->money($currency, divideBy: 100),
                 ]),
             ]),
             Section::make('History')->schema([
