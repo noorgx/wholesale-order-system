@@ -53,6 +53,8 @@ it('shows an order with its timeline and lets the buyer cancel it', function () 
     $this->get('/orders/'.$order->public_id)->assertInertia(fn (Assert $page) => $page
         ->component('portal/OrderShow')
         ->where('order.number', $order->number)
+        ->where('order.lines.0.sku', 'BOLT-1')
+        ->where('order.lines.0.qty', 2)
         ->where('canCancel', true)
         ->has('history', 1));
 

@@ -34,7 +34,9 @@ class OrderController extends Controller
         $order->load(['lines', 'invoice', 'history']);
 
         return Inertia::render('portal/OrderShow', [
-            'order' => (new OrderResource($order))->resolve(),
+            // Encode through jsonSerialize so nested resources (lines, invoice) become plain arrays.
+            // resolve() leaves them as resources, and Inertia then wraps each one in {"data": ...}.
+            'order' => json_decode(json_encode(new OrderResource($order), JSON_THROW_ON_ERROR), true, flags: JSON_THROW_ON_ERROR),
             'history' => $order->history->map(fn ($h) => ['status' => $h->to_status, 'reason' => $h->reason, 'at' => $h->created_at->toIso8601String()])->all(),
             'canCancel' => Gate::allows('cancel', $order),
         ]);
